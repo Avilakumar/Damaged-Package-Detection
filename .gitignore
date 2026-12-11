@@ -9,6 +9,7 @@ __pycache__/
 venv/
 .env
 .env.*
+!.env.example
 
 # Dataset and processed images
 data/
@@ -18,12 +19,6 @@ Damaged-Package-Detection-Complete-Code/
 
 # Model training history
 models/*_history.json
-
-# Generated reports and outputs
-reports/figures/
-reports/*classification_report*
-reports/model_comparison.csv
-outputs/
 
 # Jupyter
 .ipynb_checkpoints/
