@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Dataset and processed images
+data/
+damaged-and-intact-packages/
+damaged_package_detection_ready/
+Damaged-Package-Detection-Complete-Code/
+
+# Model training history
+models/*_history.json
+
+# Generated reports and outputs
+reports/figures/
+reports/*classification_report*
+reports/model_comparison.csv
+outputs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store

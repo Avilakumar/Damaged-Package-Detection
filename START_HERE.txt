@@ -1,0 +1,7 @@
+1. Make a backup of your current GitHub project folder.
+2. Extract this ZIP and merge its files into the existing repository. Keep your original notebook, dataset_links.txt, and other existing project material.
+3. Keep the original dataset outside the Git repository. The default expected location is a sibling folder named Damaged-Package-Detection/damaged-and-intact-packages/damaged and /intact.
+4. In the VS Code terminal, open the repository root and activate: source .venv/bin/activate
+5. Run: python run_all.py
+6. When training and evaluation finish, run: streamlit run app/streamlit_app.py
+7. Read README.md before execution. MobileNetV2 downloads pretrained weights the first time and requires internet.

@@ -1,77 +1,76 @@
-# Damaged Package Detection Using CNN and MobileNetV2
+# Damaged Package Detection
 
-## Project Overview
+A TensorFlow project to classify package images as **damaged** or **intact** using a custom CNN and MobileNetV2 transfer learning, evaluate both models, and provide a Streamlit prediction app.
 
-This project focuses on detecting damaged and intact packages using Deep Learning techniques. A CNN model and MobileNetV2 transfer learning model are developed and compared for package classification.
+## Dataset location
 
-## Dataset Information
+The project expects the original dataset outside this repository:
 
-The dataset contains images of:
+```text
+Documents/
+├── Damaged-Package-Detection/
+│   └── damaged-and-intact-packages/
+│       ├── damaged/
+│       └── intact/
+└── Damaged-Package-Detection-github/
+```
 
-* **Damaged Packages**
-* **Intact Packages**
+The path is configured in `src/config.py`. If your dataset is elsewhere, set the environment variable to the folder that directly contains `damaged` and `intact`:
 
-**Dataset Link:**
-(Add your dataset link here)
+```bash
+export PACKAGE_DATASET_DIR="$HOME/Documents/Damaged-Package-Detection/damaged-and-intact-packages"
+```
 
-## Technologies Used
+## Setup (Apple Silicon Mac, Python 3.11)
 
-* Python
-* TensorFlow / Keras
-* OpenCV
-* NumPy
-* Pandas
-* Matplotlib
-* Scikit-learn
-* Jupyter Notebook
+From the repository root:
 
-## How to Run the Project
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-Clone the repository
-Install required libraries
-Open the notebook file
-Run all cells sequentially
+## Full workflow
 
-## Project Workflow
+```bash
+python run_all.py
+```
 
-1. Dataset Loading
-2. Data Preprocessing
-3. Image Resizing and Normalization
-4. Train / Validation / Test Split
-5. Data Augmentation
-6. CNN Model Development
-7. Model Training and Evaluation
-8. Transfer Learning using MobileNetV2
-9. Performance Comparison
+This creates a reproducible stratified 70/15/15 train/validation/test split, trains the CNN, trains MobileNetV2, evaluates both on the same test split, and saves classification reports, confusion matrices, training curves and a comparison chart.
 
-## Model Performance
+The first MobileNetV2 run downloads ImageNet pretrained weights, so an internet connection is required. Training time depends on your Mac and may take a while.
 
-The CNN and MobileNetV2 models were evaluated using:
+## Optional Grad-CAM explainability
 
-* Accuracy and Loss Curves
-* Confusion Matrix
-* Classification Report
-* ROC Curve
-* Grad-CAM Visualization
+After the CNN has been trained, generate a Grad-CAM heatmap for an image:
 
-## Outputs
+```bash
+python -m src.gradcam --image "/absolute/path/to/package.jpg"
+```
 
-The project generates:
+This script currently supports the custom CNN model. It is an optional visualization, separate from training and evaluation.
 
-* Sample Dataset Images
-* Accuracy and Loss Graphs
-* Confusion Matrix
-* Model Comparison Charts
-* Performance Tables
+## Launch the app
 
-## Future Improvements
+After training:
 
-* Use larger datasets
-* Improve model accuracy
-* Deploy as a web application
-* Real-time package damage detection
+```bash
+streamlit run app/streamlit_app.py
+```
 
-## Conclusion
+## Main outputs
 
-This project successfully detects damaged and intact packages using Deep Learning and compares CNN with MobileNetV2 to identify the better-performing model.
+- `models/cnn_model.keras`
+- `models/mobilenetv2_model.keras`
+- `reports/model_comparison.csv`
+- `reports/*classification_report.csv`
+- `reports/figures/`
 
+Generated splits and model weights are excluded from Git by `.gitignore`. Back up trained model files separately if you need to keep them.
+
+## Notes and limitations
+
+- The dataset itself is not included in this source-code bundle; keep your 628 original images locally.
+- The scripts expect class folders named exactly `damaged` and `intact`.
+- This is an educational prototype, not a certified parcel-inspection system.
+- With a dataset of 628 images, evaluation results are preliminary and should not be treated as production-level performance.
