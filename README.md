@@ -251,6 +251,21 @@ The project generates evaluation reports, performance visualizations, and compar
 - Dataset split information.
 - Model hyperparameters.
 
+## 🖥️ Streamlit Dashboard
+
+The project includes an interactive Streamlit application for package-condition classification.
+
+### Main Dashboard
+![Streamlit Dashboard](screenshots/dashboard.png)
+
+### Damaged Package Prediction
+![Damaged Package Prediction](screenshots/damaged_prediction.png)
+
+### Intact Package Prediction
+![Intact Package Prediction](screenshots/intact_prediction.png)
+
+### Prediction History
+![Prediction History](screenshots/prediction_history.png)
 ### 3. Evaluation Reports (`reports/`)
 
 - Classification reports in CSV and JSON formats.
