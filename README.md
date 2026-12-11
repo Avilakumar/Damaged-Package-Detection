@@ -173,21 +173,50 @@ The first MobileNetV2 training run may download pretrained ImageNet weights, req
 
 **Note:** Running this command trains the models again and may replace existing model files.
 
-## 🌐 Streamlit Application
+## Streamlit Application
 
-Launch the interactive dashboard:
+The project includes an interactive Streamlit dashboard for testing trained package-classification models.
+
+### Dashboard Features
+
+- Select between the custom CNN and MobileNetV2 models.
+- Upload package images in JPG, JPEG, PNG, or WEBP format.
+- Preview the uploaded image before prediction.
+- Classify packages as **Damaged** or **Intact**.
+- Display prediction confidence and class probability distribution.
+- View prediction history during the current app session.
+- Clear prediction history when required.
+
+### Run the Application
+
+Activate the virtual environment and run:
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-The application allows users to:
+Open the local URL displayed in the terminal (usually `http://localhost:8501`).
 
-- Upload package images.
-- Select CNN or MobileNetV2.
-- Predict whether a package is damaged or intact.
-- View prediction confidence and class probabilities.
-- Review recent prediction history.
+### Application Testing
+
+Both CNN and MobileNetV2 have been tested through the Streamlit interface using uploaded package images.
+
+The application displays the predicted class, confidence score, and probability distribution for each prediction.
+
+*Note: Individual image predictions demonstrate application functionality. They should not be confused with overall test-set evaluation metrics.*
+
+## Model Evaluation
+
+The models are evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
+- Classification report
+
+The evaluation results are saved in the `reports/` directory. The test-set metrics provide a more reliable comparison of model performance than individual uploaded-image predictions.
 
 ## 🔍 Grad-CAM Explainability
 
@@ -199,21 +228,35 @@ python -m src.gradcam --image "/absolute/path/to/package.jpg"
 
 The current Grad-CAM implementation supports the custom CNN model.
 
-## 📈 Generated Outputs
+## 📊 Generated Outputs
 
-The evaluation pipeline generates:
+The project generates evaluation reports, performance visualizations, and comparison tables.
+
+### 1. Figures (`reports/figures/`)
+
+- CNN training accuracy and loss curves.
+- MobileNetV2 training accuracy and loss curves.
+- Confusion matrices for both models.
+- CNN vs. MobileNetV2 comparison chart.
+- Grad-CAM visualization.
+- Dataset preprocessing and error analysis visualizations.
+
+### 2. Tables (`reports/tables/`)
+
+- Classification report.
+- CNN performance metrics.
+- MobileNetV2 performance metrics.
+- CNN vs. MobileNetV2 comparison.
+- Dataset description.
+- Dataset split information.
+- Model hyperparameters.
+
+### 3. Evaluation Reports (`reports/`)
 
 - Classification reports in CSV and JSON formats.
-- Confusion matrices.
-- Training accuracy and loss curves.
-- CNN vs. MobileNetV2 comparison chart.
+- Model comparison results in CSV format.
 
-These outputs are stored under:
-
-```text
-reports/
-└── figures/
-```
+All generated outputs are organized in the `reports/` directory.
 
 ## ⚠️ Limitations
 
